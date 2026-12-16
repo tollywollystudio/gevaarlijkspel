@@ -64,13 +64,6 @@ var GS = (function(){
       '<span class="scens">'+p.scen.map(scenHtml).join('')+'</span></'+tag+'>';
     return h;
   }
-  // Maatregelen uit de VNG Handreiking weerbaarheid en veerkracht op lokaal niveau (2025) waar een programma op aansluit.
-  var VNGM = {'4.1':'netwerken in de wijk versterken','4.2':'buren leren elkaar kennen','4.5':'sleutelfiguren bij het noodsteunpunt','5.1':'weten wat je kunt doen','5.2':'het noodsteunpunt leren kennen','5.3':'oefenen met inwoners','5.4':'digitale weerbaarheid'};
-  var VNG = {'silent-noodshow':['4.2','5.1','5.3'],'kookkaravaan':['4.1','4.2','5.1'],'alive-and-cooking':['4.2','5.1'],'wijkspel-72-uur':['4.1','4.2','5.3'],'redders':['5.1','5.3'],'oefening-met-publiek':['4.5','5.2','5.3'],'offline':['5.3','5.4'],'stormstad':['5.1','5.3']};
-  function vngHtml(p){
-    var m=VNG[p.id]; if(!m) return '';
-    return '<p class="mono" style="margin-top:6px;color:var(--inkt2)">VNG-handreiking: '+m.map(function(n){return n+' '+VNGM[n];}).join(' · ')+' <a href="voor-wie.html#handreiking">meer →</a></p>';
-  }
   function detail(p){
     return '<article class="pd" id="'+p.id+'" data-scen="'+p.scen.join(' ')+'" data-voor="'+p.voor.join(' ')+'">'+
       '<div><div class="nr">'+p.nr+'</div><div class="meta mono"><span>'+esc(p.waar)+'</span><span>'+esc(p.duur)+'</span>'+(p.nieuw?'<span class="z">in ontwikkeling</span>':'')+'</div>'+
@@ -81,7 +74,7 @@ var GS = (function(){
       '<div><p class="mono">jij regelt</p><p>'+esc(p.jij)+'</p></div>'+
       '<div><p class="mono">wat het oplevert</p><p>'+esc(p.op)+'</p></div></div>'+
       (p.citaat?'<blockquote class="getuige"><p>“'+esc(p.citaat[0])+'”</p><footer class="mono">'+esc(p.citaat[1])+'</footer></blockquote>':'')+
-      '<p class="mono" style="margin-top:16px;color:var(--inkt2)">voor: '+p.voor.map(function(v){return GROEP[v].naam;}).join(' · ')+'</p>'+vngHtml(p)+'</div></article>';
+      '<p class="mono" style="margin-top:16px;color:var(--inkt2)">voor: '+p.voor.map(function(v){return GROEP[v].naam;}).join(' · ')+'</p>'+'</div></article>';
   }
   function detailLijst(){return P.map(detail).join('')+'<p class="leeg-melding" id="leeg" hidden>Geen programma met deze combinatie. Haal een filter weg, of bel ons: vaak kan een programma in een ander scenario gespeeld worden.</p>';}
   function kaartLijst(){return P.map(function(p){return kaart(p,true);}).join('');}
